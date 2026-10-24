@@ -13,6 +13,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
+import exports
 import invoices
 from config import load_settings
 from db import Database
@@ -36,6 +37,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 
 app = FastAPI(title="InvoiceAPI", lifespan=lifespan)
 app.include_router(invoices.router)
+app.include_router(exports.router)
 
 
 @app.get("/health")
