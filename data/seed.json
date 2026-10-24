@@ -1,0 +1,39 @@
+{
+  "users": [
+    {
+      "id": "u-alice",
+      "org_id": "o-1",
+      "role": "member",
+      "token_sha256": "1159bf80f41ccf3d5efafda50135b734fe094f032809efd1a5d85455c5359b40"
+    },
+    {
+      "id": "u-bob",
+      "org_id": "o-1",
+      "role": "admin",
+      "token_sha256": "dafd3cb82dc96934e400d5d835cd9b3ddb0233dc7aa4850ad64390e16ce31a74"
+    },
+    {
+      "id": "u-carol",
+      "org_id": "o-2",
+      "role": "member",
+      "token_sha256": "4488faa925e647a95edd01780bdf428adcd4ad46a73eccecc85fff89468356e9"
+    }
+  ],
+  "invoices": [
+    {
+      "org_id": "o-1",
+      "customer_email": "ap@acme.test",
+      "amount_cents": 125000
+    },
+    {
+      "org_id": "o-1",
+      "customer_email": "billing@acme.test",
+      "amount_cents": 9900
+    },
+    {
+      "org_id": "o-2",
+      "customer_email": "finance@globex.test",
+      "amount_cents": 450000
+    }
+  ]
+}
