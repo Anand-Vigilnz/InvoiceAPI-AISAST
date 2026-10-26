@@ -18,6 +18,7 @@ from db import Row
 MAX_SEARCH_CHARS = 100
 MAX_AMOUNT_CENTS = 100_000_000
 EMAIL_PATTERN = r"^[^@\s]+@[^@\s]+\.[^@\s]+$"
+LIKE_ESCAPE = "\\"
 HTTP_NOT_FOUND = 404
 
 logger = logging.getLogger("invoiceapi.invoices")
@@ -28,6 +29,16 @@ router = APIRouter(prefix="/invoices", tags=["invoices"])
 class InvoiceIn(BaseModel):
     customer_email: str = Field(pattern=EMAIL_PATTERN, max_length=254)
     amount_cents: int = Field(gt=0, le=MAX_AMOUNT_CENTS)
+
+
+def _like_pattern(text: str) -> str:
+    """Build a LIKE pattern that matches text literally (escapes %, _ and the escape char)."""
+    escaped = (
+        text.replace(LIKE_ESCAPE, LIKE_ESCAPE * 2)
+        .replace("%", LIKE_ESCAPE + "%")
+        .replace("_", LIKE_ESCAPE + "_")
+    )
+    return "%" + escaped + "%"
 
 
 @router.get("")
@@ -43,8 +54,11 @@ def search_invoices(
     q: str = Query(min_length=1, max_length=MAX_SEARCH_CHARS),
     user: User = Depends(require_user),
 ) -> list[Row]:
-    sql = f"SELECT id, customer_email, amount_cents FROM invoices WHERE org_id = ? AND customer_email LIKE '%{q}%' ORDER BY id"
-    return get_db(request).run_query(sql, (user.org_id,))
+    sql = (
+        "SELECT id, customer_email, amount_cents FROM invoices "
+        "WHERE org_id = ? AND customer_email LIKE ? ESCAPE '\\' ORDER BY id"
+    )
+    return get_db(request).run_query(sql, (user.org_id, _like_pattern(q)))
 
 
 @router.get("/{invoice_id}")
