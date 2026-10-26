@@ -43,8 +43,10 @@ def search_invoices(
     q: str = Query(min_length=1, max_length=MAX_SEARCH_CHARS),
     user: User = Depends(require_user),
 ) -> list[Row]:
-    sql = f"SELECT id, customer_email, amount_cents FROM invoices WHERE org_id = ? AND customer_email LIKE '%{q}%' ORDER BY id"
-    return get_db(request).run_query(sql, (user.org_id,))
+    return get_db(request).run_query(
+        f"SELECT id, customer_email, amount_cents FROM invoices WHERE org_id = ? AND customer_email LIKE '%{q}%' ORDER BY id",
+        (user.org_id,),
+    )
 
 
 @router.get("/{invoice_id}")
