@@ -1,0 +1,10 @@
+{
+  "runnable": 1,
+  "cases": [
+    {
+      "name": "syntax:invoices.py",
+      "kind": "syntax",
+      "file": "invoices.py"
+    }
+  ]
+}
